@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { resolveActiveSection } from '../utils/motionHelpers';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface HeaderProps {
   onContactClick: () => void;
@@ -87,7 +88,7 @@ export function Header({ onContactClick }: HeaderProps) {
             className="flex items-center overflow-hidden shrink-0 transition-transform duration-150 hover:scale-[1.015] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-800"
           >
             <img
-              src="/assets/aistudio/ktm-support-logo-blue-alt_9d692fb8.svg"
+              src={resolveAssetUrl('/assets/aistudio/ktm-support-logo-blue-alt_9d692fb8.svg')}
               alt="KTM Support Pvt. Ltd."
               className="h-[68px] sm:h-[78px] w-auto object-contain shrink-0 mix-blend-multiply -my-1.5 -mx-2 sm:-mx-2.5"
             />

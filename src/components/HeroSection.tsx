@@ -9,6 +9,7 @@ import {
   formatAnimatedMetric,
   getNextShowcaseIndex,
 } from '../utils/motionHelpers';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface HeroSectionProps {
   onExploreCatalog: () => void;
@@ -414,7 +415,7 @@ export function HeroSection({
                       className={`w-full h-full flex items-center justify-center ${activeVisualScaleClass}`}
                     >
                       <img
-                        src={activeMachine.image}
+                        src={resolveAssetUrl(activeMachine.image)}
                         alt={activeMachine.imageAlt}
                         className="max-h-full max-w-full object-contain transition-transform duration-300 ease-out group-hover:scale-[1.04]"
                       />

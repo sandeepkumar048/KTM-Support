@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Microscope } from 'lucide-react';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface ResilientImageProps {
   src: string;
@@ -32,7 +33,7 @@ export function ResilientImage({
 
   return (
     <img
-      src={src}
+      src={resolveAssetUrl(src)}
       alt={alt}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}

@@ -6,6 +6,7 @@ import {
   type PartnerBrand,
   type PartnerId,
 } from '../data/equipment';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface PartnersSectionProps {
   activePartner: PartnerId | 'All';
@@ -75,7 +76,7 @@ export function PartnersSection({
                         }`}
                       >
                         <img
-                          src={partner.logo}
+                          src={resolveAssetUrl(partner.logo)}
                           alt={trackIndex === 0 ? `${partner.shortName} official logo` : ''}
                           className={
                             partner.id === 'hightop'
@@ -150,7 +151,7 @@ export function PartnersSection({
                 >
                   <div className="flex items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
                     <img
-                      src={partner.logo}
+                      src={resolveAssetUrl(partner.logo)}
                       alt={`${partner.shortName} logo`}
                       className={
                         partner.id === 'hightop'

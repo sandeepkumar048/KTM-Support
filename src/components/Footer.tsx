@@ -1,3 +1,5 @@
+import { resolveAssetUrl } from '../utils/assetUrl';
+
 export function Footer() {
   return (
     <footer className="bg-brand-950 text-slate-300 border-t border-brand-900">
@@ -10,7 +12,7 @@ export function Footer() {
               className="inline-flex items-center overflow-hidden bg-white rounded-lg px-2 py-1"
             >
               <img
-                src="/assets/aistudio/ktm-support-logo-blue-alt_9d692fb8.svg"
+                src={resolveAssetUrl('/assets/aistudio/ktm-support-logo-blue-alt_9d692fb8.svg')}
                 alt="KTM Support Pvt. Ltd."
                 className="h-[64px] sm:h-[72px] w-auto object-contain shrink-0 -my-1.5 -mx-2"
               />
