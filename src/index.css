@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-condensed: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Official K.T.M. Support Pvt. Ltd. Brand Blue Palette (#005BAC) */
+  --color-brand-950: #002850;
+  --color-brand-900: #005bac;
+  --color-brand-800: #004687;
+  --color-brand-700: #1a73c4;
+  --color-brand-100: #e0eefb;
+  --color-brand-50: #f2f7fd;
+
+  /* Official K.T.M. Support Pvt. Ltd. Clinical Red Accent (#E60012) */
+  --color-accent-600: #e60012;
+  --color-accent-500: #f21b2c;
+  --color-accent-50: #fff0f1;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #003566;
+    background-color: #ffffff;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@keyframes partner-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.partner-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: partner-marquee 24s linear infinite;
+}
+
+.partner-marquee-viewport:hover .partner-marquee-track,
+.partner-marquee-viewport:focus-within .partner-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes hero-orbit-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-orbit-cw {
+  animation: hero-orbit-spin 36s linear infinite;
+  will-change: transform;
+}
+
+.hero-orbit-ccw {
+  animation: hero-orbit-spin 26s linear infinite reverse;
+  will-change: transform;
+}
+
+.hero-single-stage:hover .hero-orbit-cw,
+.hero-single-stage:hover .hero-orbit-ccw {
+  animation-play-state: paused;
+}
+
+.catalog-horizontal-rail {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.catalog-horizontal-rail::-webkit-scrollbar {
+  height: 6px;
+}
+
+.catalog-horizontal-rail::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 9999px;
+}
+
+.catalog-horizontal-rail::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 9999px;
+}
+
+.catalog-horizontal-rail::-webkit-scrollbar-thumb:hover {
+  background: #005bac;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .partner-marquee-track,
+  .hero-orbit-cw,
+  .hero-orbit-ccw {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "KTM Support — Diagnostic Equipment Suppliers",
+  "description": "Official corporate website and equipment catalog for K.T.M. Support Pvt. Ltd., a Kathmandu-based supplier of clinical diagnostic analyzers, medical imaging systems, cold-chain reagents, and biomedical maintenance across Nepal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
